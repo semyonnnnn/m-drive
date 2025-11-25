@@ -43,12 +43,4 @@ class Router
     {
         return $this->add('POST', $uri, $controller);
     }
-
-    //TODO: place this in a separate class/function/file
-    public function ajax()
-    {
-        $page = $_SERVER['REQUEST_URI'] === '/contacts' ? 'contacts' : 'about';
-        include _file("pages/$page");
-        exit; // stop execution here for AJAX
-    }
 }
