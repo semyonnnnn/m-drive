@@ -1,51 +1,33 @@
 <?php
 const BASE_PATH = __DIR__ . '/../';
 include BASE_PATH . "utils/helpers.php";
-_include('vendor/autoload');
+include _file('vendor/autoload');
+include _file('routes');
 
-use App\Core\Router;
-
+include _file('routes');
 
 $isAjax = !empty($_SERVER['HTTP_X_REQUESTED_WITH']) &&
     strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest';
+
 if ($isAjax) {
-    $router = new Router;
-
-    $router->get('/', 'Main');
-    $router->get('/about', 'About');
-    $router->get('/contacts', 'Contacts');
-
-    if ($_SERVER['REQUEST_URI'] === '/' || $_SERVER['REQUEST_URI'] === '/main') {
-        $router->smallBang('/', 'GET');
-    } else if ($_SERVER['REQUEST_URI'] === '/about') {
-        $router->smallBang('/about', 'GET');
-    } else if ($_SERVER['REQUEST_URI'] === '/contacts') {
-        $router->smallBang('/contacts', 'GET');
-    }
+    handleRoutes($routes);
     exit;
 }
 
-_include('pages/head');
-_include('pages/nav-links');
+if ($_SERVER['REQUEST_URI'] === '/') {
+    header('Location: /main');
+    exit;
+}
+
+include _file('pages/head');
+include _file('pages/nav-links');
 
 ?>
 <section id="content">
     <?php
-    $router = new Router;
-
-    $router->get('/', 'Main');
-    $router->get('/about', 'About');
-    $router->get('/contacts', 'Contacts');
-
-    if ($_SERVER['REQUEST_URI'] === '/' || $_SERVER['REQUEST_URI'] === '/main') {
-        $router->smallBang('/', 'GET');
-    } else if ($_SERVER['REQUEST_URI'] === '/about') {
-        $router->smallBang('/about', 'GET');
-    } else if ($_SERVER['REQUEST_URI'] === '/contacts') {
-        $router->smallBang('/contacts', 'GET');
-    }
+    handleRoutes($routes);
     ?>
 </section>
 <?php
 
-_include('pages/footer');
+include _file('pages/footer');
